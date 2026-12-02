@@ -1,5 +1,7 @@
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using VetTakip.Data;
+using VetTakip.Models;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -10,7 +12,37 @@ builder.Services.AddControllersWithViews();
 builder.Services.AddDbContext<VetTakipDbContext>(options =>
     options.UseSqlite(builder.Configuration.GetConnectionString("VetTakip")));
 
+// Identity: kullanıcı ve rol yönetimi
+builder.Services.AddIdentity<Kullanici, IdentityRole>(options =>
+{
+    // Ödevde istenen admin parolası "sau" olduğu için parola kuralları gevşetildi.
+    options.Password.RequiredLength = 3;
+    options.Password.RequireDigit = false;
+    options.Password.RequireLowercase = false;
+    options.Password.RequireUppercase = false;
+    options.Password.RequireNonAlphanumeric = false;
+    options.Password.RequiredUniqueChars = 1;
+
+    options.User.RequireUniqueEmail = true;
+})
+    .AddEntityFrameworkStores<VetTakipDbContext>()
+    .AddErrorDescriber<TurkceIdentityHatalari>()
+    .AddDefaultTokenProviders();
+
+// Giriş çerezi: yetkisiz isteklerde yönlendirilecek sayfalar
+builder.Services.ConfigureApplicationCookie(options =>
+{
+    options.LoginPath = "/Hesap/Giris";
+    options.AccessDeniedPath = "/Hesap/ErisimEngellendi";
+});
+
 var app = builder.Build();
+
+// Roller ve admin hesabı (tohum veri)
+using (var scope = app.Services.CreateScope())
+{
+    await TohumVeri.YukleAsync(scope.ServiceProvider);
+}
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
@@ -23,7 +55,8 @@ if (!app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 app.UseRouting();
 
-app.UseAuthorization();
+app.UseAuthentication(); // kim olduğunu belirler
+app.UseAuthorization();  // yetkisi var mı bakar
 
 app.MapStaticAssets();
 
