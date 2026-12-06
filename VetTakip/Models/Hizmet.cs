@@ -16,14 +16,17 @@ namespace VetTakip.Models
         [Display(Name = "Açıklama")]
         public string? Aciklama { get; set; }
 
+        [Required(ErrorMessage = "Süre zorunludur.")]
         [Range(5, 480, ErrorMessage = "Süre 5 ile 480 dakika arasında olmalıdır.")]
         [Display(Name = "Süre (dakika)")]
         public int SureDakika { get; set; }
 
+        [Required(ErrorMessage = "Ücret zorunludur.")]
         [Range(0, 100000, ErrorMessage = "Ücret 0 ile 100000 arasında olmalıdır.")]
         [Display(Name = "Ücret (TL)")]
         public decimal Ucret { get; set; }
 
+        [Required(ErrorMessage = "Klinik seçiniz.")]
         [Display(Name = "Klinik")]
         public int KlinikId { get; set; }
         public Klinik? Klinik { get; set; }

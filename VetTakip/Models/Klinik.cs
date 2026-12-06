@@ -20,10 +20,12 @@ namespace VetTakip.Models
         [StringLength(20, ErrorMessage = "Telefon en fazla 20 karakter olabilir.")]
         public string Telefon { get; set; } = "";
 
+        [Required(ErrorMessage = "Açılış saati zorunludur.")]
         [DataType(DataType.Time)]
         [Display(Name = "Açılış Saati")]
         public TimeOnly AcilisSaati { get; set; }
 
+        [Required(ErrorMessage = "Kapanış saati zorunludur.")]
         [DataType(DataType.Time)]
         [Display(Name = "Kapanış Saati")]
         public TimeOnly KapanisSaati { get; set; }

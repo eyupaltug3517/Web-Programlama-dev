@@ -1,3 +1,4 @@
+using System.Globalization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using VetTakip.Data;
@@ -5,8 +6,24 @@ using VetTakip.Models;
 
 var builder = WebApplication.CreateBuilder(args);
 
+// Türkçe kültür, ama ondalık ayırıcı nokta (150.50).
+// jQuery doğrulaması da noktayı beklediği için tarayıcı ve sunucu aynı biçimi kullanır.
+var kultur = new CultureInfo("tr-TR");
+kultur.NumberFormat.NumberDecimalSeparator = ".";
+kultur.NumberFormat.NumberGroupSeparator = ",";
+kultur.NumberFormat.CurrencyDecimalSeparator = ".";
+kultur.NumberFormat.CurrencyGroupSeparator = ",";
+CultureInfo.DefaultThreadCurrentCulture = kultur;
+CultureInfo.DefaultThreadCurrentUICulture = kultur;
+
 // Add services to the container.
-builder.Services.AddControllersWithViews();
+builder.Services.AddControllersWithViews(options =>
+{
+    // Model bağlama hata mesajları Türkçe olsun (ör. sayı alanına harf yazılırsa)
+    options.ModelBindingMessageProvider.SetValueMustNotBeNullAccessor(deger => "Bu alan zorunludur.");
+    options.ModelBindingMessageProvider.SetAttemptedValueIsInvalidAccessor((deger, alan) => "'" + deger + "' değeri " + alan + " için geçersiz.");
+    options.ModelBindingMessageProvider.SetValueMustBeANumberAccessor(alan => alan + " bir sayı olmalıdır.");
+});
 
 // Veritabanı bağlantısı (SQLite). Bağlantı cümlesi appsettings.json içinde.
 builder.Services.AddDbContext<VetTakipDbContext>(options =>
