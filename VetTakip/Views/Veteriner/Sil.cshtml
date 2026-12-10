@@ -1,0 +1,19 @@
+@model Veteriner
+@{
+    ViewData["Title"] = "Veteriner Sil";
+}
+
+<h2>Veteriner Sil</h2>
+<p>Bu veteriner ve müsaitlik saatleri silinsin mi?</p>
+
+<dl class="row">
+    <dt class="col-sm-2">Veteriner</dt>
+    <dd class="col-sm-10">@Model.AdSoyad</dd>
+    <dt class="col-sm-2">Klinik</dt>
+    <dd class="col-sm-10">@Model.Klinik?.Ad</dd>
+</dl>
+
+<form asp-action="Sil" asp-route-id="@Model.Id" method="post">
+    <button type="submit" class="btn btn-danger">Sil</button>
+    <a asp-action="Index" class="btn btn-secondary">Vazgeç</a>
+</form>

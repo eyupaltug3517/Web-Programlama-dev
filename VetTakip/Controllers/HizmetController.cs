@@ -130,6 +130,15 @@ namespace VetTakip.Controllers
                 ModelState.AddModelError("KlinikId", "Geçerli bir klinik seçiniz.");
             }
 
+            // Veterinerler yalnız kendi kliniğinin hizmetini verebildiği için,
+            // seçilmiş bir hizmet başka kliniğe taşınamaz.
+            bool tasinamaz = await _context.Hizmetler.AnyAsync(h =>
+                h.Id == hizmet.Id && h.KlinikId != hizmet.KlinikId && h.Veterinerler.Any());
+            if (tasinamaz)
+            {
+                ModelState.AddModelError("KlinikId", "Bu hizmeti veren veterinerler olduğu için kliniği değiştirilemez.");
+            }
+
             // Aynı klinikte aynı adla ikinci hizmet olmasın
             bool ayniAdVar = await _context.Hizmetler.AnyAsync(h =>
                 h.KlinikId == hizmet.KlinikId && h.Ad == hizmet.Ad && h.Id != hizmet.Id);
