@@ -26,6 +26,12 @@
                         <li class="nav-item">
                             <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
                         </li>
+                        @if (User.IsInRole(Roller.Sahip) || User.IsInRole(Roller.Admin))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-controller="EvcilHayvan" asp-action="Index">@(User.IsInRole(Roller.Admin) ? "Evcil Hayvanlar" : "Hayvanlarım")</a>
+                            </li>
+                        }
                         @* Yönetim bağlantıları yalnız Admin'e görünür; asıl koruma controller'daki [Authorize] *@
                         @if (User.IsInRole(Roller.Admin))
                         {

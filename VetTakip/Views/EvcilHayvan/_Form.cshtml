@@ -1,0 +1,51 @@
+@model EvcilHayvan
+@* Ekle ve Düzenle sayfalarının ortak alanları *@
+
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+<div class="row">
+    <div class="col mb-3">
+        <label asp-for="Ad" class="form-label"></label>
+        <input asp-for="Ad" class="form-control" />
+        <span asp-validation-for="Ad" class="text-danger"></span>
+    </div>
+    <div class="col mb-3">
+        <label asp-for="Tur" class="form-label"></label>
+        <input asp-for="Tur" class="form-control" list="turler" placeholder="Kedi, Köpek..." />
+        <datalist id="turler">
+            <option value="Kedi"></option>
+            <option value="Köpek"></option>
+            <option value="Kuş"></option>
+            <option value="Tavşan"></option>
+        </datalist>
+        <span asp-validation-for="Tur" class="text-danger"></span>
+    </div>
+</div>
+<div class="mb-3">
+    <label asp-for="Cins" class="form-label"></label>
+    <input asp-for="Cins" class="form-control" />
+    <span asp-validation-for="Cins" class="text-danger"></span>
+</div>
+<div class="row">
+    <div class="col mb-3">
+        <label asp-for="DogumTarihi" class="form-label"></label>
+        <input asp-for="DogumTarihi" class="form-control" />
+        <span asp-validation-for="DogumTarihi" class="text-danger"></span>
+    </div>
+    <div class="col mb-3">
+        <label asp-for="Kilo" class="form-label"></label>
+        <input asp-for="Kilo" class="form-control" />
+        <span asp-validation-for="Kilo" class="text-danger"></span>
+    </div>
+</div>
+<div class="mb-3">
+    <label for="fotograf" class="form-label">Fotoğraf (jpg, png, webp; en fazla 2 MB)</label>
+    @if (Model.FotografYolu != null)
+    {
+        <div class="mb-2">
+            <img src="@Model.FotografYolu" alt="@Model.Ad" class="img-thumbnail" style="max-height: 120px;" />
+            <div class="form-text">Yeni fotoğraf seçerseniz eskisinin yerine geçer.</div>
+        </div>
+    }
+    <input type="file" id="fotograf" name="fotograf" class="form-control" accept=".jpg,.jpeg,.png,.webp" />
+    @Html.ValidationMessage("fotograf", "", new { @class = "text-danger" })
+</div>

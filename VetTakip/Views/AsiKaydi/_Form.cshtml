@@ -1,0 +1,26 @@
+@model AsiKaydi
+@* Ekle ve Düzenle sayfalarının ortak alanları *@
+
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+<div class="mb-3">
+    <label asp-for="AsiAdi" class="form-label"></label>
+    <input asp-for="AsiAdi" class="form-control" placeholder="Kuduz, Karma, İç parazit..." />
+    <span asp-validation-for="AsiAdi" class="text-danger"></span>
+</div>
+<div class="row">
+    <div class="col mb-3">
+        <label asp-for="UygulamaTarihi" class="form-label"></label>
+        <input asp-for="UygulamaTarihi" class="form-control" />
+        <span asp-validation-for="UygulamaTarihi" class="text-danger"></span>
+    </div>
+    <div class="col mb-3">
+        <label asp-for="SonrakiTarih" class="form-label"></label>
+        <input asp-for="SonrakiTarih" class="form-control" />
+        <span asp-validation-for="SonrakiTarih" class="text-danger"></span>
+    </div>
+</div>
+<div class="mb-3">
+    <label asp-for="Aciklama" class="form-label"></label>
+    <textarea asp-for="Aciklama" class="form-control" rows="2"></textarea>
+    <span asp-validation-for="Aciklama" class="text-danger"></span>
+</div>

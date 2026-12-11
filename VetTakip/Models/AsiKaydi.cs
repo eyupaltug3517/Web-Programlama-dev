@@ -15,6 +15,7 @@ namespace VetTakip.Models
         [Display(Name = "Aşı Adı")]
         public string AsiAdi { get; set; } = "";
 
+        [Required(ErrorMessage = "Uygulama tarihi zorunludur.")]
         [DataType(DataType.Date)]
         [Display(Name = "Uygulama Tarihi")]
         public DateOnly UygulamaTarihi { get; set; }

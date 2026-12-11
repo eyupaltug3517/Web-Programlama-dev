@@ -70,6 +70,11 @@ if (!app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+// MapStaticAssets yalnız derleme anında var olan dosyaları sunar.
+// Çalışırken yüklenen hayvan fotoğrafları (wwwroot/uploads) için UseStaticFiles gerekir.
+app.UseStaticFiles();
+
 app.UseRouting();
 
 app.UseAuthentication(); // kim olduğunu belirler
