@@ -1,0 +1,13 @@
+@model RandevuDurumu
+@* Randevu durumunu renkli rozet olarak gösterir *@
+@{
+    string renk = Model switch
+    {
+        RandevuDurumu.Bekliyor => "bg-warning text-dark",
+        RandevuDurumu.Onaylandi => "bg-success",
+        RandevuDurumu.Reddedildi => "bg-danger",
+        RandevuDurumu.IptalEdildi => "bg-secondary",
+        _ => "bg-primary"
+    };
+}
+<span class="badge @renk">@Html.DisplayFor(m => m)</span>

@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using VetTakip.Data;
 using VetTakip.Models;
+using VetTakip.Servisler;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -52,6 +53,9 @@ builder.Services.ConfigureApplicationCookie(options =>
     options.LoginPath = "/Hesap/Giris";
     options.AccessDeniedPath = "/Hesap/ErisimEngellendi";
 });
+
+// Randevu kuralları. AddScoped: her istek için bir nesne (DbContext ile aynı ömür)
+builder.Services.AddScoped<RandevuServisi>();
 
 var app = builder.Build();
 

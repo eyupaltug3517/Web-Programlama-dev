@@ -1,0 +1,30 @@
+@model MuayeneNotuViewModel
+@{
+    ViewData["Title"] = "Muayene Notu";
+    Randevu randevu = ViewBag.Randevu;
+}
+
+<h2>Muayene Notu</h2>
+<p class="text-muted">
+    @randevu.EvcilHayvan?.Ad - @randevu.Hizmet?.Ad - @randevu.BaslangicZamani.ToString("dd.MM.yyyy HH:mm")
+</p>
+
+<div class="row">
+    <div class="col-md-8">
+        <form asp-action="MuayeneNotu" asp-route-id="@Model.Id" method="post">
+            <input type="hidden" asp-for="Id" />
+            <div class="mb-3">
+                <label asp-for="MuayeneNotu" class="form-label"></label>
+                <textarea asp-for="MuayeneNotu" class="form-control" rows="6"></textarea>
+                <span asp-validation-for="MuayeneNotu" class="text-danger"></span>
+                <div class="form-text">Not kaydedilince randevu "Tamamlandı" olur. Notu hayvanın sahibi de görür.</div>
+            </div>
+            <button type="submit" class="btn btn-primary">Kaydet</button>
+            <a asp-action="Detay" asp-route-id="@Model.Id" class="btn btn-secondary">Vazgeç</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

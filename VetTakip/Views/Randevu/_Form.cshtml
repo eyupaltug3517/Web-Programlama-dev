@@ -1,0 +1,109 @@
+@model RandevuViewModel
+@* Ekle ve Düzenle sayfalarının ortak formu.
+   1. form (GET): hizmet, veteriner ve tarih seçilir, uygun saatler listelenir.
+   2. form (POST): saat ve hayvan seçilir, randevu kaydedilir. *@
+@{
+    List<EvcilHayvan> hayvanlar = ViewBag.Hayvanlar;
+    List<Hizmet> hizmetler = ViewBag.Hizmetler;
+    List<Veteriner> veterinerler = ViewBag.Veterinerler;
+    List<TimeOnly>? saatler = ViewBag.Saatler; // seçim yapılmadıysa null
+
+    string islem = Model.Id == 0 ? "Ekle" : "Duzenle";
+    string? id = Model.Id == 0 ? null : Model.Id.ToString();
+
+    var hizmet = hizmetler.FirstOrDefault(h => h.Id == Model.HizmetId);
+    var veteriner = veterinerler.FirstOrDefault(v => v.Id == Model.VeterinerId);
+    var bugun = DateTime.Today.ToString("yyyy-MM-dd");
+}
+
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+<form asp-action="@islem" asp-route-id="@id" method="get" class="border rounded p-3 mb-3">
+    <h5>1. Hizmet, veteriner ve tarih</h5>
+    <div class="mb-3">
+        <label asp-for="HizmetId" class="form-label"></label>
+        <select asp-for="HizmetId" class="form-select">
+            <option value="">Seçiniz</option>
+            @foreach (var h in hizmetler)
+            {
+                <option value="@h.Id">@h.Klinik?.Ad - @h.Ad (@h.SureDakika dk, @h.Ucret.ToString("N2") TL)</option>
+            }
+        </select>
+        <span asp-validation-for="HizmetId" class="text-danger"></span>
+    </div>
+    <div class="row">
+        <div class="col mb-3">
+            <label asp-for="VeterinerId" class="form-label"></label>
+            @* data-hizmetler: randevu.js yalnız seçilen hizmeti veren veterinerleri gösterir *@
+            <select asp-for="VeterinerId" class="form-select">
+                <option value="">Seçiniz</option>
+                @foreach (var v in veterinerler)
+                {
+                    <option value="@v.Id" data-hizmetler="@string.Join(",", v.Hizmetler.Select(h => h.Id))">@v.AdSoyad</option>
+                }
+            </select>
+            <span asp-validation-for="VeterinerId" class="text-danger"></span>
+        </div>
+        <div class="col mb-3">
+            <label asp-for="Tarih" class="form-label"></label>
+            <input asp-for="Tarih" class="form-control" min="@bugun" />
+            <span asp-validation-for="Tarih" class="text-danger"></span>
+        </div>
+    </div>
+    <button type="submit" class="btn btn-outline-primary">Uygun Saatleri Göster</button>
+</form>
+
+@if (saatler != null && saatler.Count == 0)
+{
+    <div class="alert alert-warning">Bu seçim için uygun saat yok. Başka bir gün ya da veteriner deneyin.</div>
+}
+else if (saatler != null && hayvanlar.Count == 0)
+{
+    <div class="alert alert-warning">
+        Randevu almak için önce evcil hayvan eklemelisiniz.
+        <a asp-controller="EvcilHayvan" asp-action="Index">Evcil hayvanlar</a>
+    </div>
+}
+else if (saatler != null)
+{
+    <form asp-action="@islem" asp-route-id="@id" method="post" class="border rounded p-3 mb-3">
+        <h5>2. Saat ve evcil hayvan</h5>
+        <p class="text-muted">
+            @hizmet?.Ad - @veteriner?.AdSoyad - @Model.Tarih?.ToString("dd.MM.yyyy dddd")
+        </p>
+        <input type="hidden" name="Id" value="@Model.Id" />
+        <input type="hidden" name="HizmetId" value="@Model.HizmetId" />
+        <input type="hidden" name="VeterinerId" value="@Model.VeterinerId" />
+        <input type="hidden" name="Tarih" value="@Model.Tarih?.ToString("yyyy-MM-dd")" />
+        <div class="row">
+            <div class="col mb-3">
+                <label asp-for="Saat" class="form-label"></label>
+                <select asp-for="Saat" class="form-select">
+                    <option value="">Seçiniz</option>
+                    @foreach (var s in saatler)
+                    {
+                        <option value="@s.ToString("HH:mm")">@s.ToString("HH:mm")</option>
+                    }
+                </select>
+                <span asp-validation-for="Saat" class="text-danger"></span>
+            </div>
+            <div class="col mb-3">
+                <label asp-for="EvcilHayvanId" class="form-label"></label>
+                <select asp-for="EvcilHayvanId" class="form-select">
+                    <option value="">Seçiniz</option>
+                    @foreach (var e in hayvanlar)
+                    {
+                        <option value="@e.Id">@e.Ad (@e.Sahip?.Ad @e.Sahip?.Soyad)</option>
+                    }
+                </select>
+                <span asp-validation-for="EvcilHayvanId" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Aciklama" class="form-label"></label>
+            <textarea asp-for="Aciklama" class="form-control" rows="2" placeholder="Şikâyet, belirti..."></textarea>
+            <span asp-validation-for="Aciklama" class="text-danger"></span>
+        </div>
+        <button type="submit" class="btn btn-primary">Kaydet</button>
+    </form>
+}

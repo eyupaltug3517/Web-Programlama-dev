@@ -1,0 +1,18 @@
+@model RandevuViewModel
+@{
+    ViewData["Title"] = "Randevu Al";
+}
+
+<h2>Randevu Al</h2>
+
+<div class="row">
+    <div class="col-md-8">
+        <partial name="_Form" model="Model" />
+        <a asp-action="Index" class="btn btn-secondary">Vazgeç</a>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/randevu.js" asp-append-version="true"></script>
+}
