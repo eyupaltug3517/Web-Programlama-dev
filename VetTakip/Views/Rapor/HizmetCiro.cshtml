@@ -1,0 +1,46 @@
+@{
+    ViewData["Title"] = "Hizmet Ciro Raporu";
+}
+
+<h2>@ViewData["Title"]</h2>
+<p class="text-muted">Tamamlanan randevular hizmete göre toplanır. Tarih boş bırakılırsa tüm zamanlar alınır.</p>
+
+@* Bu form sunucuya gönderilmez; butona basınca jQuery API'yi çağırır *@
+<div class="row g-2 align-items-end mb-3">
+    <div class="col-auto">
+        <label for="baslangic" class="form-label">Başlangıç</label>
+        <input type="date" id="baslangic" class="form-control" />
+    </div>
+    <div class="col-auto">
+        <label for="bitis" class="form-label">Bitiş</label>
+        <input type="date" id="bitis" class="form-control" />
+    </div>
+    <div class="col-auto">
+        <button type="button" id="raporGetir" class="btn btn-primary">Raporu Getir</button>
+    </div>
+</div>
+
+<div id="hata" class="alert alert-danger d-none"></div>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Hizmet</th>
+            <th>Klinik</th>
+            <th class="text-end">Randevu Sayısı</th>
+            <th class="text-end">Ciro (TL)</th>
+        </tr>
+    </thead>
+    <tbody id="raporSatirlari"></tbody>
+    <tfoot>
+        <tr class="fw-bold">
+            <td colspan="2">Toplam</td>
+            <td class="text-end" id="toplamSayi">0</td>
+            <td class="text-end" id="toplamCiro">0.00</td>
+        </tr>
+    </tfoot>
+</table>
+
+@section Scripts {
+    <script src="~/js/rapor.js" asp-append-version="true"></script>
+}
