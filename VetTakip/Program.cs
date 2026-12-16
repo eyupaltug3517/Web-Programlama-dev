@@ -57,6 +57,15 @@ builder.Services.ConfigureApplicationCookie(options =>
 // Randevu kuralları. AddScoped: her istek için bir nesne (DbContext ile aynı ömür)
 builder.Services.AddScoped<RandevuServisi>();
 
+// MCP araçları istekteki X-Api-Key başlığını okuyabilsin diye
+builder.Services.AddHttpContextAccessor();
+
+// MCP sunucusu: yapay zekâ istemcileri /mcp adresinden McpAraclari'ndaki araçları çağırır.
+// Stateless: her istek bağımsızdır, her çağrıda anahtar yeniden denetlenir.
+builder.Services.AddMcpServer()
+    .WithHttpTransport(options => options.Stateless = true)
+    .WithTools<McpAraclari>();
+
 var app = builder.Build();
 
 // Roller ve admin hesabı (tohum veri)
@@ -91,5 +100,7 @@ app.MapControllerRoute(
     pattern: "{controller=Home}/{action=Index}/{id?}")
     .WithStaticAssets();
 
+// MCP sunucusunun adresi: http://localhost:5184/mcp (https profilinde https://localhost:7176/mcp)
+app.MapMcp("/mcp");
 
 app.Run();

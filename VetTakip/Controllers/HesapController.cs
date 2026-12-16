@@ -1,6 +1,8 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using VetTakip.Models;
+using VetTakip.Servisler;
 
 namespace VetTakip.Controllers
 {
@@ -106,6 +108,43 @@ namespace VetTakip.Controllers
             await _signInManager.SignOutAsync();
             TempData["msj"] = "Çıkış yapıldı.";
             return RedirectToAction("Index", "Home");
+        }
+
+        // MCP anahtarı sayfası: kullanıcının anahtarı var mı, gösterir
+        [Authorize]
+        public async Task<IActionResult> McpAnahtar()
+        {
+            var kullanici = await _userManager.GetUserAsync(User);
+            if (kullanici == null)
+            {
+                return NotFound();
+            }
+
+            var ozet = await _userManager.GetAuthenticationTokenAsync(kullanici, AnahtarIslemleri.Saglayici, AnahtarIslemleri.TokenAdi);
+            ViewBag.AnahtarVar = ozet != null;
+            return View();
+        }
+
+        // Yeni anahtar üretir. Eskisinin yerine yazılır, eski anahtar artık çalışmaz.
+        [Authorize]
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> McpAnahtarUret()
+        {
+            var kullanici = await _userManager.GetUserAsync(User);
+            if (kullanici == null)
+            {
+                return NotFound();
+            }
+
+            string anahtar = AnahtarIslemleri.Uret();
+            // Veritabanına yalnız özeti yazılır (AspNetUserTokens tablosu)
+            await _userManager.SetAuthenticationTokenAsync(kullanici, AnahtarIslemleri.Saglayici, AnahtarIslemleri.TokenAdi, AnahtarIslemleri.Ozetle(anahtar));
+
+            // Anahtarın kendisi saklanmadığı için yalnız bu bir kez gösterilir
+            TempData["anahtar"] = anahtar;
+            TempData["msj"] = "Yeni MCP anahtarı oluşturuldu. Varsa eski anahtar artık çalışmaz.";
+            return RedirectToAction("McpAnahtar");
         }
 
         // Giriş yapmış ama rolü yetmeyen kullanıcı buraya gelir.

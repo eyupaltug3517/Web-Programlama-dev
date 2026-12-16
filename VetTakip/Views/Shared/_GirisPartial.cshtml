@@ -6,6 +6,9 @@
             <span class="navbar-text me-2">@User.Identity.Name</span>
         </li>
         <li class="nav-item">
+            <a class="nav-link text-dark" asp-controller="Hesap" asp-action="McpAnahtar">MCP Anahtarım</a>
+        </li>
+        <li class="nav-item">
             <form asp-controller="Hesap" asp-action="Cikis" method="post">
                 <button type="submit" class="btn btn-link nav-link text-dark">Çıkış</button>
             </form>

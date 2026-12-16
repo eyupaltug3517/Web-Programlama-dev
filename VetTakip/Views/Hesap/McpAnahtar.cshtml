@@ -1,0 +1,49 @@
+@{
+    ViewData["Title"] = "MCP Anahtarım";
+    // MCP sunucusunun adresi, sitenin açıldığı adresten oluşturulur
+    string mcpAdresi = Context.Request.Scheme + "://" + Context.Request.Host + "/mcp";
+}
+
+<h2>MCP Anahtarım</h2>
+
+<p>
+    Yapay zekâ asistanları (ör. Claude) bu anahtarla VetTakip'e bağlanıp
+    uygun saatlere bakabilir, aşı takviminizi görebilir ve randevu alabilir.
+    Asistan yalnız <strong>sizin</strong> verilerinizi görür.
+</p>
+
+<table class="table table-sm w-auto">
+    <tr>
+        <th>Sunucu adresi</th>
+        <td><code>@mcpAdresi</code></td>
+    </tr>
+    <tr>
+        <th>Başlık</th>
+        <td><code>X-Api-Key: (anahtarınız)</code></td>
+    </tr>
+    <tr>
+        <th>Araçlar</th>
+        <td><code>uygun_saatler</code>, <code>asi_takvimi</code>, <code>randevu_olustur</code></td>
+    </tr>
+</table>
+
+@* Anahtar yalnız üretildiği anda TempData ile bir kez gelir *@
+@if (TempData["anahtar"] != null)
+{
+    <div class="alert alert-warning">
+        <p class="mb-1">Anahtarınız (bu sayfadan çıkınca bir daha gösterilmez, bir yere kaydedin):</p>
+        <code class="fs-6">@TempData["anahtar"]</code>
+    </div>
+}
+else if (ViewBag.AnahtarVar == true)
+{
+    <p class="text-success">Bir anahtarınız var. Kaybettiyseniz yenisini oluşturabilirsiniz.</p>
+}
+else
+{
+    <p class="text-muted">Henüz anahtarınız yok.</p>
+}
+
+<form asp-action="McpAnahtarUret" method="post">
+    <button type="submit" class="btn btn-primary">Yeni Anahtar Oluştur</button>
+</form>
