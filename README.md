@@ -47,6 +47,52 @@ Başka hazır veri yoktur. Randevu alabilmek için sırasıyla:
 
 Kayıt olan herkes Sahip rolünü alır. Bir sahip, adres çubuğunda id değiştirse bile başkasının hayvanını veya randevusunu açamaz (404 döner).
 
+## Ekran Görüntüleri
+
+**Ana sayfa**
+
+![Ana sayfa](docs/ekran/01-ana-sayfa.png)
+
+**Kayıt sayfası (istemci tarafı doğrulama)**
+
+![Kayıt sayfası (istemci tarafı doğrulama)](docs/ekran/02-kayit-dogrulama.png)
+
+**Admin paneli**
+
+![Admin paneli](docs/ekran/03-admin-paneli.png)
+
+**Hizmetler (Admin)**
+
+![Hizmetler (Admin)](docs/ekran/04-hizmetler.png)
+
+**Veteriner ve müsaitlik saatleri (Admin)**
+
+![Veteriner ve müsaitlik saatleri (Admin)](docs/ekran/05-veteriner-musaitlik.png)
+
+**Evcil hayvan ve aşı kayıtları (Üye)**
+
+![Evcil hayvan ve aşı kayıtları (Üye)](docs/ekran/06-evcil-hayvan-asilar.png)
+
+**Randevu alma, uygun saatler (Üye)**
+
+![Randevu alma, uygun saatler (Üye)](docs/ekran/07-randevu-al.png)
+
+**Çakışma uyarısı**
+
+![Çakışma uyarısı](docs/ekran/08-cakisma-uyarisi.png)
+
+**Randevu onaylama / reddetme (Veteriner)**
+
+![Randevu onaylama / reddetme (Veteriner)](docs/ekran/09-veteriner-onay.png)
+
+**Muayene notu (Veteriner)**
+
+![Muayene notu (Veteriner)](docs/ekran/10-muayene-notu.png)
+
+**Hizmet ciro raporu, REST API + jQuery (Admin)**
+
+![Hizmet ciro raporu, REST API + jQuery (Admin)](docs/ekran/11-ciro-raporu.png)
+
 ## Veritabanı (ER Diyagramı)
 
 ```mermaid
@@ -143,7 +189,7 @@ erDiagram
 
 ## Randevu Kuralları
 
-Kurallar `Servisler/RandevuServisi.cs` içindedir. Sayfalar, REST API ve MCP araçları aynı servisi kullanır.
+Kurallar `Servisler/RandevuServisi.cs` içindedir. Sayfalar, REST API ve MCP araçları aynı servisi kullanır. Aşı kayıtları da aynı şekilde `Servisler/AsiServisi.cs` üzerinden okunur.
 
 1. Veteriner seçilen hizmeti vermelidir.
 2. Randevu ileri bir zamanda ve en fazla 90 gün sonrasında olmalıdır.
@@ -242,6 +288,20 @@ randevu_olustur
 Randevu alındı. Randevu no: 3, zaman: 21.12.2026 11:00 - 11:30, ücret: 500.0 TL, durum: onay bekliyor.
 ```
 
+Araçların bir MCP istemcisinden (MCP Inspector) çağrılması:
+
+**asi_takvimi**
+
+![asi_takvimi](docs/ekran/12-mcp-asi-takvimi.png)
+
+**uygun_saatler**
+
+![uygun_saatler](docs/ekran/13-mcp-uygun-saatler.png)
+
+**randevu_olustur**
+
+![randevu_olustur](docs/ekran/14-mcp-randevu-olustur.png)
+
 ## Klasör Yapısı
 
 | Klasör | İçerik |
@@ -250,5 +310,5 @@ Randevu alındı. Randevu no: 3, zaman: 21.12.2026 11:00 - 11:30, ücret: 500.0 
 | Models | Veritabanı sınıfları, form modelleri, DTO'lar |
 | Views | Razor sayfaları |
 | Data | DbContext, başlangıç verisi, Türkçe Identity mesajları |
-| Servisler | Randevu kuralları, MCP araçları, anahtar işlemleri |
+| Servisler | Randevu kuralları, aşı sorguları, MCP araçları, anahtar işlemleri |
 | Migrations | Veritabanı migration dosyaları |
