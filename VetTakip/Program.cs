@@ -24,6 +24,8 @@ builder.Services.AddControllersWithViews(options =>
     options.ModelBindingMessageProvider.SetValueMustNotBeNullAccessor(deger => "Bu alan zorunludur.");
     options.ModelBindingMessageProvider.SetAttemptedValueIsInvalidAccessor((deger, alan) => "'" + deger + "' değeri " + alan + " için geçersiz.");
     options.ModelBindingMessageProvider.SetValueMustBeANumberAccessor(alan => alan + " bir sayı olmalıdır.");
+    // Adres satırından gelen yanlış değerler için (ör. /api/randevular?durum=xyz)
+    options.ModelBindingMessageProvider.SetNonPropertyAttemptedValueIsInvalidAccessor(deger => "'" + deger + "' değeri geçersiz.");
 });
 
 // Veritabanı bağlantısı (SQLite). Bağlantı cümlesi appsettings.json içinde.

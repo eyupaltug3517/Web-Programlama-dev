@@ -1,5 +1,5 @@
 ﻿<!DOCTYPE html>
-<html lang="en">
+<html lang="tr">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -11,20 +11,18 @@
 </head>
 <body>
     <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">VetTakip</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
+        <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom box-shadow mb-3">
+            <div class="container">
+                <a class="navbar-brand fw-bold" asp-controller="Home" asp-action="Index">VetTakip</a>
+                @* Küçük ekranda menüyü açan düğme *@
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#anaMenu"
+                        aria-controls="anaMenu" aria-expanded="false" aria-label="Menüyü aç">
                     <span class="navbar-toggler-icon"></span>
                 </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
+                <div class="navbar-collapse collapse" id="anaMenu">
+                    <ul class="navbar-nav me-auto">
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+                            <a class="nav-link text-dark" asp-controller="Home" asp-action="Index">Ana Sayfa</a>
                         </li>
                         @if (User.IsInRole(Roller.Sahip) || User.IsInRole(Roller.Admin))
                         {
@@ -38,23 +36,20 @@
                                 <a class="nav-link text-dark" asp-controller="Randevu" asp-action="Index">@(User.IsInRole(Roller.Admin) ? "Randevular" : "Randevularım")</a>
                             </li>
                         }
-                        @* Yönetim bağlantıları yalnız Admin'e görünür; asıl koruma controller'daki [Authorize] *@
+                        @* Yönetim menüsü yalnız Admin'e görünür; asıl koruma controller'daki [Authorize] *@
                         @if (User.IsInRole(Roller.Admin))
                         {
-                            <li class="nav-item">
-                                <a class="nav-link text-dark" asp-controller="Klinik" asp-action="Index">Klinikler</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link text-dark" asp-controller="Hizmet" asp-action="Index">Hizmetler</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link text-dark" asp-controller="Uzmanlik" asp-action="Index">Uzmanlıklar</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link text-dark" asp-controller="Veteriner" asp-action="Index">Veterinerler</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link text-dark" asp-controller="Rapor" asp-action="HizmetCiro">Ciro Raporu</a>
+                            <li class="nav-item dropdown">
+                                <a class="nav-link text-dark dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Yönetim</a>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" asp-controller="Admin" asp-action="Index">Admin Paneli</a></li>
+                                    <li><hr class="dropdown-divider" /></li>
+                                    <li><a class="dropdown-item" asp-controller="Klinik" asp-action="Index">Klinikler</a></li>
+                                    <li><a class="dropdown-item" asp-controller="Hizmet" asp-action="Index">Hizmetler</a></li>
+                                    <li><a class="dropdown-item" asp-controller="Uzmanlik" asp-action="Index">Uzmanlıklar</a></li>
+                                    <li><a class="dropdown-item" asp-controller="Veteriner" asp-action="Index">Veterinerler</a></li>
+                                    <li><a class="dropdown-item" asp-controller="Rapor" asp-action="HizmetCiro">Ciro Raporu</a></li>
+                                </ul>
                             </li>
                         }
                     </ul>
@@ -75,7 +70,7 @@
 
     <footer class="border-top footer text-muted">
         <div class="container">
-            &copy; 2026 - VetTakip - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+            &copy; 2026 - VetTakip
         </div>
     </footer>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>

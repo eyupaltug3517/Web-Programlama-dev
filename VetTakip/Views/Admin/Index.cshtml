@@ -1,0 +1,88 @@
+@model List<Randevu>
+@{
+    ViewData["Title"] = "Admin Paneli";
+}
+
+<h2 class="mb-3">Admin Paneli</h2>
+
+@* Özet sayılar *@
+<div class="row g-3 mb-4">
+    <div class="col-6 col-lg-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <div class="fs-2">@ViewBag.KullaniciSayisi</div>
+                <div class="text-muted">Kullanıcı</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <div class="fs-2">@ViewBag.VeterinerSayisi</div>
+                <div class="text-muted">Veteriner</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <div class="fs-2">@ViewBag.HayvanSayisi</div>
+                <div class="text-muted">Evcil Hayvan</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <div class="fs-2">@ViewBag.RandevuSayisi</div>
+                <div class="text-muted">Randevu</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h4>Yönetim</h4>
+<div class="d-flex flex-wrap gap-2 mb-4">
+    <a asp-controller="Klinik" asp-action="Index" class="btn btn-outline-primary">Klinikler</a>
+    <a asp-controller="Hizmet" asp-action="Index" class="btn btn-outline-primary">Hizmetler</a>
+    <a asp-controller="Uzmanlik" asp-action="Index" class="btn btn-outline-primary">Uzmanlıklar</a>
+    <a asp-controller="Veteriner" asp-action="Index" class="btn btn-outline-primary">Veterinerler</a>
+    <a asp-controller="EvcilHayvan" asp-action="Index" class="btn btn-outline-primary">Evcil Hayvanlar</a>
+    <a asp-controller="Randevu" asp-action="Index" class="btn btn-outline-primary">Randevular</a>
+    <a asp-controller="Rapor" asp-action="HizmetCiro" class="btn btn-outline-primary">Ciro Raporu</a>
+</div>
+
+<h4>Onay Bekleyen Randevular (@Model.Count)</h4>
+@if (Model.Count == 0)
+{
+    <p class="text-muted">Onay bekleyen randevu yok.</p>
+}
+else
+{
+    <table class="table table-striped align-middle">
+        <thead>
+            <tr>
+                <th>Tarih</th>
+                <th>Hayvan</th>
+                <th>Hizmet</th>
+                <th>Veteriner</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var r in Model)
+            {
+                <tr>
+                    <td>@r.BaslangicZamani.ToString("dd.MM.yyyy HH:mm")</td>
+                    <td>@r.EvcilHayvan?.Ad</td>
+                    <td>@r.Hizmet?.Ad</td>
+                    <td>@r.Veteriner?.AdSoyad</td>
+                    <td class="text-end">
+                        @* Onay ve red butonları randevunun Detay sayfasında *@
+                        <a asp-controller="Randevu" asp-action="Detay" asp-route-id="@r.Id" class="btn btn-sm btn-outline-primary">Detay</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
