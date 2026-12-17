@@ -58,6 +58,7 @@ builder.Services.ConfigureApplicationCookie(options =>
 
 // Randevu kuralları. AddScoped: her istek için bir nesne (DbContext ile aynı ömür)
 builder.Services.AddScoped<RandevuServisi>();
+builder.Services.AddScoped<AsiServisi>();
 
 // MCP araçları istekteki X-Api-Key başlığını okuyabilsin diye
 builder.Services.AddHttpContextAccessor();

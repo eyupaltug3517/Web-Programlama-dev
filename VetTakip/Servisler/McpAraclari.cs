@@ -15,13 +15,15 @@ namespace VetTakip.Servisler
     {
         private readonly VetTakipDbContext _context;
         private readonly RandevuServisi _randevuServisi;
+        private readonly AsiServisi _asiServisi;
         private readonly IHttpContextAccessor _httpContextAccessor;
 
         // Nesne her araç çağrısında yeniden oluşturulur; parametreleri sistem verir (dependency injection)
-        public McpAraclari(VetTakipDbContext context, RandevuServisi randevuServisi, IHttpContextAccessor httpContextAccessor)
+        public McpAraclari(VetTakipDbContext context, RandevuServisi randevuServisi, AsiServisi asiServisi, IHttpContextAccessor httpContextAccessor)
         {
             _context = context;
             _randevuServisi = randevuServisi;
+            _asiServisi = asiServisi;
             _httpContextAccessor = httpContextAccessor;
         }
 
@@ -49,12 +51,7 @@ namespace VetTakip.Servisler
             string kullaniciId = await KullaniciIdBul();
 
             // Yalnız bu kullanıcının hayvanlarının aşıları
-            var kayitlar = await _context.AsiKayitlari
-                .Include(a => a.EvcilHayvan)
-                .Where(a => a.EvcilHayvan!.SahipId == kullaniciId)
-                .OrderBy(a => a.EvcilHayvan!.Ad)
-                .ThenBy(a => a.UygulamaTarihi)
-                .ToListAsync();
+            var kayitlar = await _asiServisi.KullanicininAsilari(kullaniciId);
 
             if (kayitlar.Count == 0)
             {

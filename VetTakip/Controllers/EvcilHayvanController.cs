@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using VetTakip.Data;
 using VetTakip.Models;
+using VetTakip.Servisler;
 
 namespace VetTakip.Controllers
 {
@@ -15,16 +16,18 @@ namespace VetTakip.Controllers
         private readonly VetTakipDbContext _context;
         private readonly UserManager<Kullanici> _userManager;
         private readonly IWebHostEnvironment _ortam;
+        private readonly AsiServisi _asiServisi;
 
         // Fotoğraf kuralları
         private static readonly string[] IzinliUzantilar = { ".jpg", ".jpeg", ".png", ".webp" };
         private const long EnBuyukBoyut = 2 * 1024 * 1024; // 2 MB
 
-        public EvcilHayvanController(VetTakipDbContext context, UserManager<Kullanici> userManager, IWebHostEnvironment ortam)
+        public EvcilHayvanController(VetTakipDbContext context, UserManager<Kullanici> userManager, IWebHostEnvironment ortam, AsiServisi asiServisi)
         {
             _context = context;
             _userManager = userManager;
             _ortam = ortam;
+            _asiServisi = asiServisi;
         }
 
         public async Task<IActionResult> Index()
@@ -41,12 +44,12 @@ namespace VetTakip.Controllers
         {
             var hayvan = await ErisilebilirHayvanlar()
                 .Include(e => e.Sahip)
-                .Include(e => e.AsiKayitlari)
                 .FirstOrDefaultAsync(e => e.Id == id);
             if (hayvan == null)
             {
                 return NotFound();
             }
+            hayvan.AsiKayitlari = await _asiServisi.HayvaninAsilari(id);
             return View(hayvan);
         }
 
